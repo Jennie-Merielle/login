@@ -1,0 +1,98 @@
+/* Animated pastel gradient background */
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+}
+
+/* Smooth gradient animation */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism card */
+.login-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  padding: 50px 35px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-6px);
+}
+
+.login-card h2 {
+  color: white;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: white;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+/* Inputs */
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 15px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.input-group input:focus {
+  transform: scale(1.03);
+  box-shadow: 0 0 10px #fff;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: white;
+  color: #a18cd1;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #fff0f6;
+}
+
+.error {
+  color: #ff4d4f;
+  margin-top: 10px;
+}
+
+/* Make input boxes equal size */
+.input-group input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Make login button slightly smaller */
+button {
+  width: 85%;          /* smaller than 100% inputs */
+  display: block;
+  margin: 0 auto;      /* center it */
+}
