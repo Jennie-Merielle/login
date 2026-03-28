@@ -1,0 +1,51 @@
+<div class="users-container">
+  <h2>Manage Users</h2>
+
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="searchTerm"
+      (input)="searchUsers()"
+      placeholder="Search by username, email, or role"
+    />
+  </div>
+
+  <table *ngIf="filteredUsers.length > 0; else noUsers">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Change Role</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of filteredUsers; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role }}</td>
+        <td>
+          <select
+            [value]="user.role"
+            (change)="changeRole(user.email, $any($event.target).value)"
+          >
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+          </select>
+        </td>
+        <td>
+          <button class="delete-btn" (click)="deleteUser(user.email)">
+            Delete
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #noUsers>
+    <p>No users found.</p>
+  </ng-template>
+</div>
